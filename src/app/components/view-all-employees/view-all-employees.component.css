@@ -1,0 +1,119 @@
+/* General Container */
+.container {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+h2.text-primary {
+  color: #0d6efd;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Inputs and Dropdowns */
+.form-control, .form-select {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1) inset;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 8px rgba(13,110,253,0.3);
+}
+
+/* Table Styling */
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+}
+
+.table-hover tbody tr:hover {
+  background-color: #e9f5ff;
+  transition: all 0.3s ease;
+}
+
+.table-dark th {
+  background: linear-gradient(90deg, #0d6efd, #6610f2);
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #f1f8ff;
+}
+
+/* Action Buttons */
+.btn-warning {
+  background: #ffc107;
+  border: none;
+  color: #212529;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+  background: #e0a800;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.btn-danger {
+  background: #dc3545;
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+  transform: scale(1.05);
+}
+
+/* Pagination */
+.d-flex .btn-primary {
+  background: #0d6efd;
+  border-radius: 8px;
+  padding: 4px 12px;
+  transition: all 0.3s ease;
+}
+
+.d-flex .btn-primary:hover {
+  background: #0b5ed7;
+  transform: scale(1.05);
+}
+
+/* Badges for Role/Gender */
+.badge {
+  padding: 5px 10px;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.badge-role-admin { background-color: #6610f2; }
+.badge-role-user { background-color: #0d6efd; }
+.badge-gender-m { background-color: #0dcaf0; }
+.badge-gender-f { background-color: #d63384; }
+
+/* Multi-select dropdown */
+select[multiple] {
+  min-height: 80px;
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+
+/* Alerts */
+.alert {
+  border-radius: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}

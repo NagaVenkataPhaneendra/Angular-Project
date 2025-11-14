@@ -1,0 +1,86 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4 text-primary">Employee Management</h2>
+
+  <!-- Search & Filter Row -->
+  <div class="row mb-3 align-items-center">
+    <div class="col-md-6">
+      <input
+        type="text"
+        placeholder="Search all columns..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+        class="form-control form-control-lg"
+      />
+    </div>
+
+    <div class="col-md-3 d-flex align-items-center">
+      <label for="filterColumnSelect" class="me-2">Filter Column:</label>
+      <select
+        id="filterColumnSelect"
+        [(ngModel)]="filterColumn"
+        (change)="changeFilterColumn(filterColumn)"
+        class="form-select w-auto me-2"
+      >
+        <option *ngFor="let col of columns" [value]="col">{{ col | titlecase }}</option>
+      </select>
+
+      <select
+        multiple
+        [(ngModel)]="selectedFilterValues"
+        (change)="applyFilters()"
+        class="form-select w-auto"
+        size="3"
+      >
+        <option *ngFor="let val of filterOptions" [value]="val">{{ val }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-3 d-flex align-items-center">
+      <label for="pageSizeSelect" class="me-2">Page Size:</label>
+      <select
+        id="pageSizeSelect"
+        [(ngModel)]="pageSize"
+        (change)="applyFilters()"
+        class="form-select w-auto"
+      >
+        <option *ngFor="let size of [5,10,20,50]" [value]="size">{{ size }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Employees Table -->
+  <div class="table-responsive">
+    <table *ngIf="!loading && pagedEmployees.length > 0" class="table table-hover table-striped text-center">
+      <thead class="table-dark">
+        <tr>
+          <th *ngFor="let col of columns" (click)="sort(col)" style="cursor:pointer">
+            {{ col | titlecase }}
+            <span *ngIf="sortColumn === col">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of pagedEmployees">
+          <td *ngFor="let col of columns">{{ emp[col] }}</td>
+          <td>
+            <button class="btn btn-sm btn-warning me-1" (click)="updateEmployee(emp.empId)">Update</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteEmployee(emp.empId)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="loading" class="alert alert-info text-center fw-bold">Loading employees...</div>
+  <div *ngIf="!loading && pagedEmployees.length === 0" class="alert alert-warning text-center fw-bold">
+    No employees found.
+  </div>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-between align-items-center mt-3">
+    <button class="btn btn-primary btn-sm" (click)="changePage(-1)" [disabled]="page === 1">Previous</button>
+    <span class="fw-bold">Page {{ page }} of {{ totalPages }}</span>
+    <button class="btn btn-primary btn-sm" (click)="changePage(1)" [disabled]="page === totalPages">Next</button>
+  </div>
+</div>

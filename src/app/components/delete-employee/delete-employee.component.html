@@ -1,0 +1,33 @@
+<div class="delete-container">
+  <h2 class="title">Delete Employee</h2>
+
+  <!-- Employee ID Info -->
+  <div *ngIf="empId" class="emp-info">
+    <p><strong>Employee ID:</strong> {{ empId }}</p>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Deleting employee...</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="message && !loading" class="alert success">
+    {{ message }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage && !loading" class="alert error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Confirmation Buttons -->
+  <div class="button-group" *ngIf="!loading && !message">
+    <p>Are you sure you want to delete this employee?</p>
+    <button class="btn delete" (click)="confirmDelete()">Yes, Delete</button>
+    <button class="btn cancel" (click)="router.navigate(['/dashboard/getall'])">
+      Cancel
+    </button>
+  </div>
+</div>

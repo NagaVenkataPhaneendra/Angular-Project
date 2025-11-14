@@ -1,0 +1,31 @@
+<div class="employee-container" *ngIf="!loading && employee; else loadingOrError">
+  <h2 class="employee-title">Employee Details</h2>
+
+  <div class="employee-card">
+    <p><strong>ID:</strong> {{ employee.empId }}</p>
+    <p><strong>Name:</strong> {{ employee.name }}</p>
+    <p><strong>Email:</strong> {{ employee.email }}</p>
+    <p><strong>Phone:</strong> {{ employee.phone }}</p>
+    <p><strong>Gender:</strong> {{ employee.gender }}</p>
+    <p><strong>Role:</strong> {{ employee.role }}</p>
+    <p><strong>Date of Birth:</strong> {{ employee.dateOfBirth }}</p>
+    <p><strong>Age:</strong> {{ employee.age }} years</p>
+    <p><strong>Date of Join:</strong> {{ employee.dateOfJoin }}</p>
+    <p><strong>Experience:</strong> {{ employee.experience }}</p>
+    <p><strong>Department:</strong> {{ employee.departmentName }}</p>
+    <p><strong>Salary:</strong>{{employee.salary }}</p>
+    <p><strong> Designation:</strong> {{ employee. designationName }}</p>
+
+
+  </div>
+
+  <div class="button-group">
+    <button class="btn edit-btn" (click)="editEmployee()">Edit</button>
+    <button class="btn delete-btn" (click)="deleteEmployee()">Delete</button>
+  </div>
+</div>
+
+<ng-template #loadingOrError>
+  <div class="status-box" *ngIf="loading">Loading employee data...</div>
+  <div class="status-box error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
+</ng-template>

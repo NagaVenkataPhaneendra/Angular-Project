@@ -1,0 +1,80 @@
+<div class="update-container">
+  <h2 class="title">Update Employee</h2>
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Alerts -->
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="form-container">
+    <div class="form-row">
+      <label>Name:</label>
+      <input type="text" formControlName="name" />
+    </div>
+
+    <div class="form-row">
+      <label>Email:</label>
+      <input type="email" formControlName="email" />
+    </div>
+
+    <div class="form-row">
+      <label>Phone:</label>
+      <input type="text" formControlName="phone" />
+    </div>
+
+    <div class="form-row">
+      <label>Gender:</label>
+      <select formControlName="gender">
+        <option value="">Select</option>
+        <option value="M">Male</option>
+        <option value="F">Female</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Username:</label>
+      <input type="text" formControlName="username" />
+    </div>
+
+    <div class="form-row">
+      <label>Password:</label>
+      <input type="password" formControlName="password" />
+    </div>
+
+    <div class="form-row">
+      <label>Role:</label>
+      <input type="text" formControlName="role" />
+    </div>
+
+    <div class="form-row">
+      <label>Date of Birth:</label>
+      <input type="date" formControlName="dateOfBirth" />
+    </div>
+
+    <div class="form-row">
+      <label>Date of Joining:</label>
+      <input type="date" formControlName="dateOfJoin" />
+    </div>
+
+    <div class="form-row">
+      <label>Department:</label>
+      <input type="text" formControlName="departmentName" />
+    </div>
+
+    <div class="form-row">
+      <label>Designation:</label>
+      <input type="text" formControlName="designationName" />
+    </div>
+
+    <div class="form-row">
+      <label>Salary:</label>
+      <input type="number" formControlName="salary" />
+    </div>
+
+    <button type="submit" class="btn" [disabled]="loading">Update Employee</button>
+  </form>
+</div>
