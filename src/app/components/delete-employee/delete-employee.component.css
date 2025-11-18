@@ -71,13 +71,6 @@
   }
 }
 
-.button-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
 .btn {
   padding: 10px 20px;
   font-size: 16px;
@@ -105,4 +98,48 @@
 
 .btn.cancel:hover {
   background: #7f8c8d;
+}
+
+/* Dialog container styling to match delete-container */
+.dialog-container {
+  max-width: 400px;
+  margin: 0;
+  padding: 25px 30px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.dialog-container .title {
+  color: #e74c3c;
+  margin-bottom: 15px;
+}
+
+.dialog-container .emp-info {
+  background: #f4f6f8;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.dialog-container .button-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialog-container .btn {
+  width: 70%;
+}
+
+.dialog-container .loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #555;
 }

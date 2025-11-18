@@ -1,54 +1,146 @@
-<div class="employee-container">
-  <h2>Add Employee</h2>
+<div class="page-wrapper">
+  <div class="form-container">
+    <h2 class="title">Add Employee</h2>
 
-  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" align="center">
+    <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
 
-    <input placeholder="Name" formControlName="name">
-    <div *ngIf="f['name']?.hasError('required')" class="error">Name is required</div>
+      <mat-tab-group>
 
-    <input placeholder="Email" formControlName="email">
-    <div *ngIf="f['email']?.hasError('required')" class="error">Email is required</div>
-    <div *ngIf="f['email']?.hasError('email')" class="error">Invalid email</div>
+        <!-- PERSONAL DETAILS TAB -->
+        <mat-tab label="Personal Details">
+          <mat-accordion multi>
 
-    <input placeholder="Phone" formControlName="phone">
-    <div *ngIf="f['phone']?.hasError('required')" class="error">Phone is required</div>
+            <!-- Basic Info -->
+            <mat-expansion-panel (opened)="personalInfoExpanded=true" (closed)="personalInfoExpanded=false">
+              <mat-expansion-panel-header>
+                <mat-panel-title>Basic Info</mat-panel-title>
+                <mat-panel-description>
+                  <mat-icon>{{ personalInfoExpanded ? 'remove' : 'add' }}</mat-icon>
+                </mat-panel-description>
+              </mat-expansion-panel-header>
 
-    <select formControlName="gender">
-      <option value="">Select Gender</option>
-      <option value="M">Male</option>
-      <option value="F">Female</option>
-    </select>
-    <div *ngIf="f['gender']?.hasError('required')" class="error">Gender is required</div>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Name*</mat-label>
+                  <input matInput formControlName="name">
+                </mat-form-field>
 
-    <input placeholder="Username" formControlName="username">
-    <div *ngIf="f['username']?.hasError('required')" class="error">Username is required</div>
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Password*</mat-label>
+                  <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+                  <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                    <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                  </button>
+                </mat-form-field>
+              </div>
+            </mat-expansion-panel>
 
-    <input type="password" placeholder="Password" formControlName="password">
-    <div *ngIf="f['password']?.hasError('required')" class="error">Password is required</div>
+            <!-- Other Info -->
+            <mat-expansion-panel (opened)="otherInfoExpanded=true" (closed)="otherInfoExpanded=false">
+              <mat-expansion-panel-header>
+                <mat-panel-title>Other Info</mat-panel-title>
+                <mat-panel-description>
+                  <mat-icon>{{ otherInfoExpanded ? 'remove' : 'add' }}</mat-icon>
+                </mat-panel-description>
+              </mat-expansion-panel-header>
 
-    <input placeholder="Role" formControlName="role">
-    <div *ngIf="f['role']?.hasError('required')" class="error">Role is required</div>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Email*</mat-label>
+                  <input matInput formControlName="email">
+                </mat-form-field>
 
-    <input type="date" placeholder="Date of Birth" formControlName="dateOfBirth">
-    <div *ngIf="f['dateOfBirth']?.hasError('required')" class="error">Date of Birth is required</div>
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Role*</mat-label>
+                  <mat-select formControlName="role">
+                    <mat-option value="Admin">Admin</mat-option>
+                    <mat-option value="User">User</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
 
-    <input type="date" placeholder="Date of Join" formControlName="dateOfJoin">
-    <div *ngIf="f['dateOfJoin']?.hasError('required')" class="error">Date of Join is required</div>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Phone*</mat-label>
+                  <input matInput formControlName="phone">
+                </mat-form-field>
 
-    <input placeholder="Department" formControlName="departmentName">
-    <div *ngIf="f['departmentName']?.hasError('required')" class="error">Department is required</div>
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Gender*</mat-label>
+                  <mat-select formControlName="gender">
+                    <mat-option value="M">Male</mat-option>
+                    <mat-option value="F">Female</mat-option>
+                    <mat-option value="O">Other</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
 
-    <input placeholder="Designation" formControlName="designationName">
-    <div *ngIf="f['designationName']?.hasError('required')" class="error">Designation is required</div>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Date of Birth*</mat-label>
+                  <input matInput [matDatepicker]="dob" formControlName="dateOfBirth">
+                  <mat-datepicker-toggle matSuffix [for]="dob"></mat-datepicker-toggle>
+                  <mat-datepicker #dob></mat-datepicker>
+                </mat-form-field>
 
-    <input type="number" placeholder="Salary" formControlName="salary">
-    <div *ngIf="f['salary']?.hasError('required')" class="error">Salary is required</div>
-    <div *ngIf="f['salary']?.hasError('min')" class="error">Salary cannot be negative</div>
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Date of Joining*</mat-label>
+                  <input matInput [matDatepicker]="doj" formControlName="dateOfJoin">
+                  <mat-datepicker-toggle matSuffix [for]="doj"></mat-datepicker-toggle>
+                  <mat-datepicker #doj></mat-datepicker>
+                </mat-form-field>
+              </div>
 
-    <button type="submit" [disabled]="loading">Add Employee</button>
+            </mat-expansion-panel>
 
-    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
-    <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+          </mat-accordion>
+        </mat-tab>
 
-  </form>
+        <!-- JOB DETAILS TAB -->
+        <mat-tab label="Job Details">
+          <mat-accordion multi>
+
+            <mat-expansion-panel (opened)="jobInfoExpanded=true" (closed)="jobInfoExpanded=false">
+              <mat-expansion-panel-header>
+                <mat-panel-title>Job Info</mat-panel-title>
+                <mat-panel-description>
+                  <mat-icon>{{ jobInfoExpanded ? 'remove' : 'add' }}</mat-icon>
+                </mat-panel-description>
+              </mat-expansion-panel-header>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Username*</mat-label>
+                  <input matInput formControlName="username">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Department*</mat-label>
+                  <input matInput formControlName="departmentName">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Designation*</mat-label>
+                  <input matInput formControlName="designationName">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Salary*</mat-label>
+                  <input matInput type="number" formControlName="salary">
+                </mat-form-field>
+              </div>
+
+            </mat-expansion-panel>
+
+          </mat-accordion>
+        </mat-tab>
+
+      </mat-tab-group>
+
+      <!-- Submit -->
+      <button mat-raised-button color="primary" class="submit-btn">Add Employee</button>
+    </form>
+  </div>
 </div>

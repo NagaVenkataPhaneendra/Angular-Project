@@ -1,108 +1,118 @@
-.update-container {
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 30px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-  font-family: 'Segoe UI', sans-serif;
+/* FULL SCREEN CENTER */
+.page-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  background: linear-gradient(135deg, #c9e7ff, #e3f2fd);
 }
 
+/* DARK MODE BACKGROUND */
+:host.dark-mode .page-container {
+  background: linear-gradient(135deg, #050505, #1a1a1a);
+}
+
+/* BOX IN CENTER */
+.center-box {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- CARD STYLES --- */
+.update-card {
+  width: 100%;
+  padding: 35px 40px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 25px rgba(0, 89, 255, 0.25);
+  position: relative;
+  animation: slideIn 0.8s ease-out;
+}
+
+/* DARK MODE CARD */
+:host.dark-mode .update-card {
+  background: rgba(20, 20, 20, 0.7);
+  box-shadow: 0 0 25px #00eaff;
+  border: 1px solid #00eaff;
+}
+
+/* FORM GRID */
+.form-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* TITLE */
 .title {
   text-align: center;
-  color: #0078d7;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0059d4;
   margin-bottom: 25px;
 }
 
-.form-container {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+:host.dark-mode .title {
+  color: #00eaff;
 }
 
-.form-row {
-  display: flex;
-  flex-direction: column;
-}
-
-label {
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 5px;
-}
-
-input, select {
-  padding: 10px;
-  border: 1px solid #ccc;
+/* INPUT HOVER GLOW */
+mat-form-field:hover {
+  box-shadow: 0 0 12px rgba(0, 119, 255, 0.5);
   border-radius: 8px;
-  font-size: 15px;
-  transition: 0.2s;
+  transition: 0.3s;
 }
 
-input:focus, select:focus {
-  border-color: #0078d7;
-  outline: none;
-  box-shadow: 0 0 4px rgba(0,120,215,0.3);
-}
-
-.btn {
-  margin-top: 15px;
-  padding: 12px;
-  background-color: #0078d7;
-  color: white;
-  font-size: 16px;
-  font-weight: 600;
-  border: none;
+/* UPDATE BUTTON */
+.update-btn {
+  grid-column: 1 / -1;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
   border-radius: 10px;
-  cursor: pointer;
-  transition: 0.2s;
 }
 
-.btn:hover {
-  background-color: #005ea2;
-}
-
-.alert {
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  text-align: center;
-  font-weight: 600;
-}
-
-.alert-success {
-  background-color: #e6ffed;
-  color: #107c10;
-  border: 1px solid #8cd790;
-}
-
-.alert-error {
-  background-color: #ffe6e6;
-  color: #a80000;
-  border: 1px solid #ff9999;
-}
-
-.spinner-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(255,255,255,0.7);
+/* SPINNER */
+.spinner-container {
   display: flex;
-  align-items: center;
   justify-content: center;
-  z-index: 1000;
+  margin-bottom: 20px;
 }
 
-.spinner {
-  width: 60px;
-  height: 60px;
-  border: 6px solid #ccc;
-  border-top: 6px solid #0078d7;
+/* DARK MODE TOGGLE */
+.dark-toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ededed;
+  padding: 10px;
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
-@keyframes spin {
+:host.dark-mode .dark-toggle {
+  background: #333;
+  color: white;
+}
+
+/* SLIDE ANIMATION */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
